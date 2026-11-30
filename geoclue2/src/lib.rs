@@ -100,7 +100,7 @@ pub trait Client {
 	fn set_distance_threshold(&self, value: u32) -> zbus::Result<()>;
 
 	/// Location property
-	#[zbus(property, object = "Location")]
+	#[zbus(property)]
 	fn location(&self) -> zbus::Result<zbus::OwnedObjectPath>;
 
 	/// RequestedAccuracyLevel property
@@ -112,6 +112,7 @@ pub trait Client {
 	/// TimeThreshold property
 	#[zbus(property)]
 	fn time_threshold(&self) -> zbus::Result<u32>;
+	#[zbus(property)]
 	fn set_time_threshold(&self, value: u32) -> zbus::Result<()>;
 }
 
